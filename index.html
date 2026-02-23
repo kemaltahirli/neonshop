@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NeonShop</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+
+    <!-- Preloader -->
+    <!-- Preloader -->
+    <div id="preloader">
+        <div class="preloader-bg" id="preloaderBg"></div>
+        <div class="preloader-overlay"></div>
+        <div class="preloader-box">
+            <div class="preloader-logo">NEON SHOP</div>
+            <div class="spinner-ring"></div>
+            <div class="loading-text">MODA YÜKLENİYOR...</div>
+        </div>
+    </div>
+
+    <!-- Announcement Bar -->
+    <div class="announcement-bar">
+        <div class="marquee-content">
+            <span>🚀 <span class="marquee-highlight">500 TL Üzeri</span> Kargo Bedava!</span>
+            <span>🔥 <span class="marquee-highlight">Yeni Sezon</span> Çıktı!</span>
+            <span>🌟 <span class="marquee-highlight">%10 İndirim</span> Fırsatı!</span>
+            <span>💳 <span class="marquee-highlight">Taksit</span> İmkanı</span>
+        </div>
+    </div>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="logo">
+            <span class="logo-text">NEON<span class="highlight">SHOP</span></span>
+        </div>
+
+        <div class="nav-icons">
+            <div class="cart-icon" onclick="toggleCart()" style="margin-right: 15px;">
+                <i class="fas fa-shopping-cart"></i>
+                <span class="cart-count" id="cartCount">0</span>
+            </div>
+            <!-- Profile Icon -->
+            <div class="cart-icon" onclick="toggleProfile()">
+                <i class="fas fa-user-circle"></i>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="hero">
+        <div class="hero-content">
+            <h1 class="glitch-text" data-text="GELECEĞİN MODASI">GELECEĞİN MODASI</h1>
+            <p class="fade-up-text">Sınırları zorlayan tasarımlar.</p>
+            <button class="cta-btn pulse-anim" onclick="navigateToShop()">ALIŞVERİŞE BAŞLA</button>
+        </div>
+        <div class="hero-bg-anim"></div>
+    </header>
+
+    </header>
+
+    <!-- Features Section (New Animation) -->
+    <section class="features-section">
+        <div class="features-container">
+            <div class="feature-box" style="--clr:#00ff66;" onclick="openFeatureModal('security')">
+                <div class="feature-content">
+                    <div class="icon-box"><i class="fas fa-shield-alt"></i></div>
+                    <h3>Güvenli Ödeme</h3>
+                    <p>256-bit SSL şifreleme ile verileriniz koruma altında.</p>
+                </div>
+            </div>
+            <div class="feature-box" style="--clr:#00e5ff;" onclick="openFeatureModal('quality')">
+                <div class="feature-content">
+                    <div class="icon-box"><i class="fas fa-gem"></i></div>
+                    <h3>Premium Kalite</h3>
+                    <p>En üst düzey malzemeler ve fütüristik tasarım.</p>
+                </div>
+            </div>
+            <div class="feature-box" style="--clr:#ff2e63;" onclick="openFeatureModal('delivery')">
+                <div class="feature-content">
+                    <div class="icon-box"><i class="fas fa-rocket"></i></div>
+                    <h3>Hızlı Teslimat</h3>
+                    <p>15:00'a kadar siparişleriniz aynı gün kargoda.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Detailed Feature Modal -->
+    <div class="feature-modal-overlay" id="featureModalOverlay" onclick="closeFeatureModal()">
+        <div class="feature-modal-content" id="featureModalContent" onclick="event.stopPropagation()">
+            <button class="close-modal-btn" onclick="closeFeatureModal()">×</button>
+            <div class="modal-icon-large" id="modalIcon"></div>
+            <h2 id="modalTitle">Başlık</h2>
+            <p id="modalDesc">Detaylı açıklama buraya gelecek.</p>
+        </div>
+    </div>
+
+    <!-- Footer / Contact Section -->
+    <footer class="site-footer">
+        <div class="footer-content">
+            <div class="footer-col">
+                <h3>Bize Ulaşın</h3>
+                <p><i class="fas fa-map-marker-alt"></i> Teknoloji Vadisi, No: 101, İstanbul</p>
+                <p><i class="fas fa-phone"></i> +90 555 123 45 67</p>
+                <p><i class="fas fa-envelope"></i> destek@neonshop.com</p>
+            </div>
+            <div class="footer-col">
+                <h3>Takipte Kalın</h3>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h3>Bülten</h3>
+                <p>En yeni ürünlerden haberdar olmak için.</p>
+                <div class="newsletter-form">
+                    <input type="email" placeholder="E-posta adresiniz">
+                    <button>OK</button>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 NeonShop. Tüm hakları saklıdır.</p>
+        </div>
+    </footer>
+
+    <!-- Shopping Cart Sidebar -->
+    <div class="cart-sidebar" id="cartSidebar">
+        <div class="cart-header">
+            <h3>Sepetim</h3>
+            <button class="close-cart" onclick="toggleCart()">×</button>
+        </div>
+        <div class="cart-items" id="cartItems">
+            <!-- Items go here -->
+            <div class="empty-cart-msg">Sepetin boş, hemen doldur!</div>
+        </div>
+        <div class="cart-footer">
+            <div class="total-row">
+                <span>Toplam:</span>
+                <span id="cartTotal">0.00 TL</span>
+            </div>
+            <button class="checkout-btn">ÖDEMEYE GEÇ</button>
+        </div>
+    </div>
+
+    <!-- Profile Sidebar -->
+    <div class="profile-sidebar" id="profileSidebar">
+        <div class="profile-header">
+            <button class="close-profile" onclick="toggleProfile()">×</button>
+            <div class="profile-avatar">
+                <img src="https://placehold.co/100x100/111/00e5ff?text=K" alt="User">
+            </div>
+            <div class="profile-name">Kemal T.</div>
+            <div class="profile-status"><i class="fas fa-crown"></i> Premium Üye</div>
+        </div>
+        <div class="profile-menu">
+            <a href="#" class="profile-menu-item" onclick="openProfileSection('orders')"><i class="fas fa-box"></i>
+                Siparişlerim</a>
+            <a href="#" class="profile-menu-item" onclick="openProfileSection('favorites')"><i class="fas fa-heart"></i>
+                Favorilerim</a>
+            <a href="settings.html" class="profile-menu-item"><i class="fas fa-cog"></i>
+                Ayarlar</a>
+
+            <a href="#" class="profile-menu-item logout" onclick="alert('Çıkış yapıldı (Demo)'); location.reload();">
+                <i class="fas fa-sign-out-alt"></i> Çıkış Yap
+            </a>
+        </div>
+    </div>
+    <div class="overlay" id="profileOverlay" onclick="toggleProfile()" style="z-index:5000;"></div>
+
+    <div class="overlay" id="overlay" onclick="toggleCart()"></div>
+
+    <!-- Generic Content Modal -->
+    <div class="generic-modal-overlay" id="genericModal" onclick="closeGenericModal()">
+        <div class="generic-modal-content" onclick="event.stopPropagation()">
+            <div class="generic-modal-header">
+                <div id="genericModalTitle">Başlık</div>
+                <button class="modal-close-btn" onclick="closeGenericModal()">×</button>
+            </div>
+            <div id="genericModalBody">
+                <!-- Content goes here -->
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

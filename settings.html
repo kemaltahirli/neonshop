@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NeonShop - Ayarlar</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .settings-container {
+            max-width: 1200px;
+            margin: 100px auto;
+            display: flex;
+            gap: 30px;
+            padding: 20px;
+            min-height: 60vh;
+        }
+
+        .settings-sidebar {
+            flex: 1;
+            background: #111;
+            border: 1px solid #222;
+            border-radius: 20px;
+            padding: 20px;
+            max-width: 300px;
+        }
+
+        .settings-menu-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 15px;
+            border-radius: 10px;
+            color: #ccc;
+            cursor: pointer;
+            transition: 0.3s;
+            margin-bottom: 5px;
+            font-size: 1.1rem;
+        }
+
+        .settings-menu-item:hover,
+        .settings-menu-item.active {
+            background: rgba(0, 229, 255, 0.1);
+            color: var(--primary-cyan);
+            border-left: 3px solid var(--primary-cyan);
+        }
+
+        .settings-content {
+            flex: 3;
+            background: #111;
+            border: 1px solid #222;
+            border-radius: 20px;
+            padding: 40px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .settings-section {
+            display: none;
+            animation: fadeIn 0.4s ease;
+        }
+
+        .settings-section.active {
+            display: block;
+        }
+
+        .settings-title {
+            font-size: 2rem;
+            color: #fff;
+            margin-bottom: 30px;
+            border-bottom: 1px solid #333;
+            padding-bottom: 15px;
+        }
+
+        .form-row {
+            display: flex;
+            gap: 20px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+            flex: 1;
+        }
+
+        .form-group label {
+            display: block;
+            color: #888;
+            margin-bottom: 8px;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 12px;
+            background: #080808;
+            border: 1px solid #333;
+            border-radius: 8px;
+            color: #fff;
+            outline: none;
+            transition: 0.3s;
+        }
+
+        .form-group input:focus {
+            border-color: var(--primary-cyan);
+        }
+
+        .save-btn {
+            background: var(--primary-cyan);
+            color: #000;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+            margin-top: 10px;
+        }
+
+        .save-btn:hover {
+            box-shadow: 0 0 15px rgba(0, 229, 255, 0.4);
+        }
+
+        /* Toggle Switch */
+        .toggle-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+            border-bottom: 1px solid #222;
+        }
+
+        .toggle-switch {
+            position: relative;
+            width: 50px;
+            height: 26px;
+        }
+
+        .toggle-switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: #333;
+            transition: .4s;
+            border-radius: 34px;
+        }
+
+        .slider:before {
+            position: absolute;
+            content: "";
+            height: 20px;
+            width: 20px;
+            left: 3px;
+            bottom: 3px;
+            background-color: white;
+            transition: .4s;
+            border-radius: 50%;
+        }
+
+        input:checked+.slider {
+            background-color: var(--primary-cyan);
+        }
+
+        input:checked+.slider:before {
+            transform: translateX(24px);
+        }
+
+        /* Saved Card Item */
+        .saved-card {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #080808;
+            padding: 20px;
+            border-radius: 15px;
+            border: 1px solid #222;
+            margin-bottom: 15px;
+        }
+    </style>
+</head>
+
+<body class="page-entry-anim">
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div style="display:flex; align-items:center; gap:15px;">
+            <a href="index.html" class="back-arrow" style="color:#fff; font-size:1.5rem;"><i
+                    class="fas fa-arrow-left"></i></a>
+            <div class="logo">
+                <a href="index.html" style="text-decoration:none; color:inherit;">
+                    <span class="logo-text">NEON<span class="highlight">SHOP</span></span>
+                </a>
+            </div>
+        </div>
+        <div class="nav-icons">
+            <div class="cart-icon" onclick="toggleCart()">
+                <i class="fas fa-shopping-cart"></i>
+                <span class="cart-count" id="cartCount">0</span>
+            </div>
+            <!-- Profile -->
+            <div class="cart-icon" onclick="toggleProfile()" style="margin-left: 15px;">
+                <i class="fas fa-user-circle"></i>
+            </div>
+        </div>
+    </nav>
+
+    <div class="settings-container">
+        <!-- Sidebar -->
+        <div class="settings-sidebar">
+            <div class="settings-menu-item active" onclick="showSettingsSection('profile', this)">
+                <i class="fas fa-user"></i> Profil
+            </div>
+            <div class="settings-menu-item" onclick="showSettingsSection('notifications', this)">
+                <i class="fas fa-bell"></i> Bildirimler
+            </div>
+            <div class="settings-menu-item" onclick="showSettingsSection('address', this)">
+                <i class="fas fa-map-marker-alt"></i> Adreslerim
+            </div>
+            <div class="settings-menu-item" onclick="showSettingsSection('cards', this)">
+                <i class="fas fa-credit-card"></i> Kayıtlı Kartlarım
+            </div>
+        </div>
+
+        <!-- Content -->
+        <div class="settings-content">
+
+            <!-- Profil Section -->
+            <div id="section-profile" class="settings-section active">
+                <h2 class="settings-title">Profil Bilgileri</h2>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Ad</label>
+                        <input type="text" value="Kemal">
+                    </div>
+                    <div class="form-group">
+                        <label>Soyad</label>
+                        <input type="text" value="T.">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>E-posta</label>
+                    <input type="email" value="kemal@ornek.com">
+                </div>
+                <div class="form-group">
+                    <label>Telefon</label>
+                    <input type="tel" value="+90 5XX XXX XX XX">
+                </div>
+                <button class="save-btn" onclick="alert('Bilgiler güncellendi!')">KAYDET</button>
+            </div>
+
+            <!-- Bildirimler Section -->
+            <div id="section-notifications" class="settings-section">
+                <h2 class="settings-title">Bildirim Ayarları</h2>
+                <div class="toggle-row">
+                    <span style="color:#ddd;">Sipariş Durumu Güncellemeleri</span>
+                    <label class="toggle-switch">
+                        <input type="checkbox" checked>
+                        <span class="slider"></span>
+                    </label>
+                </div>
+                <div class="toggle-row">
+                    <span style="color:#ddd;">E-posta Bülteni ve Kampanyalar</span>
+                    <label class="toggle-switch">
+                        <input type="checkbox">
+                        <span class="slider"></span>
+                    </label>
+                </div>
+                <div class="toggle-row">
+                    <span style="color:#ddd;">SMS Bildirimleri</span>
+                    <label class="toggle-switch">
+                        <input type="checkbox" checked>
+                        <span class="slider"></span>
+                    </label>
+                </div>
+            </div>
+
+            <!-- Adreslerim Section -->
+            <div id="section-address" class="settings-section">
+                <h2 class="settings-title">Adreslerim</h2>
+                <div class="saved-card">
+                    <div>
+                        <div style="color:#fff; font-weight:bold; font-size:1.1rem;">Ev Adresi</div>
+                        <div style="color:#888; margin-top:5px;">Teknoloji Vadisi, No:101, İstanbul</div>
+                    </div>
+                    <button
+                        onclick="openAddressModal('edit', {title:'Ev Adresi', name:'Kemal', surname:'T.', phone:'05551234567', city:'İstanbul', district:'Sarıyer', text:'Teknoloji Vadisi, No:101'})"
+                        style="background:transparent; border:1px solid #333; color:#fff; padding:5px 15px; border-radius:5px; cursor:pointer;">DÜZENLE</button>
+                </div>
+                <div class="saved-card">
+                    <div>
+                        <div style="color:#fff; font-weight:bold; font-size:1.1rem;">İş Adresi</div>
+                        <div style="color:#888; margin-top:5px;">Plaza 42, Maslak, İstanbul</div>
+                    </div>
+                    <button
+                        onclick="openAddressModal('edit', {title:'İş Adresi', name:'Kemal', surname:'T.', phone:'05559876543', city:'İstanbul', district:'Sarıyer', text:'Plaza 42, Maslak'})"
+                        style="background:transparent; border:1px solid #333; color:#fff; padding:5px 15px; border-radius:5px; cursor:pointer;">DÜZENLE</button>
+                </div>
+                <button onclick="openAddressModal('add')" class="save-btn"
+                    style="background:#222; color:#fff; border:1px solid #333;">+ YENİ ADRES
+                    EKLE</button>
+            </div>
+
+            <!-- Kartlar Section -->
+            <div id="section-cards" class="settings-section">
+                <h2 class="settings-title">Kayıtlı Kartlarım</h2>
+                <div class="saved-card">
+                    <div style="display:flex; align-items:center; gap:15px;">
+                        <i class="fab fa-cc-mastercard" style="font-size:2.5rem; color:#eb001b;"></i>
+                        <div>
+                            <div style="color:#fff; font-weight:bold;">Mastercard</div>
+                            <div style="color:#888;">**** **** **** 1234</div>
+                        </div>
+                    </div>
+                    <button style="background:transparent; border:none; color:#ff2e63; cursor:pointer;"><i
+                            class="fas fa-trash"></i></button>
+                </div>
+                <div class="saved-card">
+                    <div style="display:flex; align-items:center; gap:15px;">
+                        <i class="fab fa-cc-visa" style="font-size:2.5rem; color:#1a1f71;"></i>
+                        <div>
+                            <div style="color:#fff; font-weight:bold;">Visa</div>
+                            <div style="color:#888;">**** **** **** 9876</div>
+                        </div>
+                    </div>
+                    <button style="background:transparent; border:none; color:#ff2e63; cursor:pointer;"><i
+                            class="fas fa-trash"></i></button>
+                </div>
+                <button class="save-btn" style="background:#222; color:#fff; border:1px solid #333;">+ YENİ KART
+                    EKLE</button>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Reusing existing sidebar/overlays components -->
+    <div class="profile-sidebar" id="profileSidebar">
+        <!-- Will be populated via JS or static since this is a new page, but better to keep consistency -->
+        <div class="profile-header">
+            <button class="close-profile" onclick="toggleProfile()">×</button>
+            <div class="profile-avatar">
+                <img src="https://placehold.co/100x100/111/00e5ff?text=K" alt="User">
+            </div>
+            <div class="profile-name">Kemal T.</div>
+            <div class="profile-status"><i class="fas fa-crown"></i> Premium Üye</div>
+        </div>
+        <div class="profile-menu">
+            <a href="#" class="profile-menu-item" onclick="openProfileSection('orders')"><i class="fas fa-box"></i>
+                Siparişlerim</a>
+            <a href="#" class="profile-menu-item" onclick="toggleWishlistSidebar(); toggleProfile();"><i
+                    class="fas fa-heart"></i> Favorilerim</a>
+            <a href="settings.html" class="profile-menu-item"><i class="fas fa-cog"></i> Ayarlar</a>
+            <a href="#" class="profile-menu-item logout" onclick="alert('Çıkış yapıldı (Demo)'); location.reload();">
+                <i class="fas fa-sign-out-alt"></i> Çıkış Yap
+            </a>
+        </div>
+    </div>
+    <div class="overlay" id="profileOverlay" onclick="toggleProfile()" style="z-index:5000;"></div>
+
+    <div class="cart-sidebar" id="cartSidebar">
+        <div class="cart-header">
+            <h3>Sepetim</h3>
+            <button class="close-cart" onclick="toggleCart()">×</button>
+        </div>
+        <div class="cart-items" id="cartItems">
+            <div class="empty-cart-msg">Sepetiniz yükleniyor...</div>
+        </div>
+        <div class="cart-footer">
+            <div class="total-row"><span>Toplam:</span><span id="cartTotal">0.00 TL</span></div>
+            <button class="checkout-btn">ÖDEMEYE GEÇ</button>
+        </div>
+    </div>
+    <div class="overlay" id="overlay" onclick="toggleCart()"></div>
+
+    <!-- Generic Modal for consistent JS -->
+    <div class="generic-modal-overlay" id="genericModal" onclick="closeGenericModal()">
+        <div class="generic-modal-content" onclick="event.stopPropagation()">
+            <div class="generic-modal-header">
+                <div id="genericModalTitle">Başlık</div>
+                <button class="modal-close-btn" onclick="closeGenericModal()">×</button>
+            </div>
+            <div id="genericModalBody"></div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        // Inline script for Settings Page Logic
+        function showSettingsSection(id, btn) {
+            // Remove active from all items
+            document.querySelectorAll('.settings-menu-item').forEach(el => el.classList.remove('active'));
+            // Add active to clicked
+            btn.classList.add('active');
+
+            // Hide all sections
+            document.querySelectorAll('.settings-section').forEach(el => el.classList.remove('active'));
+            // Show target
+            document.getElementById('section-' + id).classList.add('active');
+        }
+    </script>
+</body>
+
+</html>

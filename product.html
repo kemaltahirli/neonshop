@@ -1,0 +1,729 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NeonShop - Ürün Detayı</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .product-detail-container {
+            max-width: 1300px;
+            /* Increased width */
+            margin: 0 auto;
+            padding: 40px 40px 120px;
+        }
+
+        /* Desktop Grid Layout */
+        @media(min-width: 1000px) {
+            .product-detail-container {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                gap: 120px;
+                /* Increased spacing between columns */
+                align-items: start;
+            }
+        }
+
+        /* Gallery Styles */
+        .gallery-container {
+            width: 100%;
+        }
+
+        .main-img-box {
+            width: 100%;
+            height: 550px;
+            background: #111;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.6);
+            margin-bottom: 25px;
+            position: relative;
+        }
+
+        .main-img-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            transition: opacity 0.3s ease;
+        }
+
+        .thumbnails-row {
+            display: flex;
+            gap: 20px;
+            /* Increased gap */
+            justify-content: flex-start;
+            /* Align thumbs to left align with image */
+            padding-left: 10px;
+        }
+
+        .thumb-box {
+            width: 90px;
+            height: 90px;
+            background: #111;
+            border-radius: 12px;
+            overflow: hidden;
+            cursor: pointer;
+            border: 2px solid transparent;
+            transition: all 0.3s;
+            opacity: 0.6;
+        }
+
+        .thumb-box.active,
+        .thumb-box:hover {
+            border-color: var(--primary-cyan);
+            opacity: 1;
+            box-shadow: 0 0 15px rgba(0, 229, 255, 0.3);
+            transform: translateY(-5px);
+        }
+
+        .thumb-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* Right Panel Styles */
+        .detail-info {
+            display: flex;
+            flex-direction: column;
+            padding-top: 20px;
+        }
+
+        .detail-info h1 {
+            font-size: 2rem;
+            color: #fff;
+            margin-bottom: 10px;
+            line-height: 1.2;
+        }
+
+        .detail-price {
+            font-size: 1.6rem;
+            color: var(--primary-cyan);
+            font-weight: bold;
+            margin-bottom: 30px;
+            text-shadow: 0 0 15px rgba(0, 229, 255, 0.3);
+        }
+
+        .options-group {
+            margin-bottom: 35px;
+        }
+
+        .options-group label {
+            display: block;
+            color: #ccc;
+            margin-bottom: 10px;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        .size-selector {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .size-btn {
+            min-width: 50px;
+            height: 45px;
+            padding: 0 15px;
+            border: 1px solid #333;
+            background: #111;
+            color: #fff;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: 0.3s;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.9rem;
+        }
+
+        .size-btn:hover {
+            transform: translateY(-3px);
+            background: #222;
+            border-color: #fff;
+            box-shadow: 0 5px 15px rgba(255, 255, 255, 0.1);
+        }
+
+        .size-btn.selected {
+            background: var(--primary-cyan);
+            color: #000;
+            border-color: var(--primary-cyan);
+            box-shadow: 0 0 15px rgba(0, 229, 255, 0.4);
+            transform: translateY(-2px);
+        }
+
+        /* Qty */
+        .qty-selector {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .qty-action-btn {
+            width: 40px;
+            height: 40px;
+            border: 1px solid #333;
+            background: #111;
+            color: #fff;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1.1rem;
+            transition: 0.3s;
+        }
+
+        .qty-action-btn:hover {
+            background: var(--primary-cyan);
+            color: #000;
+            transform: translateY(-2px);
+        }
+
+        .qty-input {
+            width: 60px;
+            height: 40px;
+            background: #080808;
+            border: 1px solid #333;
+            color: #fff;
+            font-size: 1rem;
+            text-align: center;
+            border-radius: 8px;
+            outline: none;
+        }
+
+        .color-selector {
+            display: flex;
+            gap: 15px;
+        }
+
+        .color-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            border: 2px solid transparent;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .color-btn:hover {
+            transform: translateY(-5px) scale(1.1);
+            box-shadow: 0 5px 15px rgba(255, 255, 255, 0.2);
+            border-color: #fff;
+        }
+
+        .color-btn.selected {
+            transform: scale(1.2);
+            border-color: #2ecc71;
+            /* Green border */
+            box-shadow: 0 0 20px rgba(46, 204, 113, 0.6);
+            /* Green glow */
+        }
+
+        /* Main Add Button (In-Flow) */
+        .main-add-btn {
+            width: 100%;
+            padding: 22px;
+            background: linear-gradient(90deg, var(--action-green), #00cc52);
+            border: none;
+            border-radius: 15px;
+            color: #000;
+            font-size: 1.4rem;
+            font-weight: 800;
+            cursor: pointer;
+            margin-top: 30px;
+            margin-bottom: 40px;
+            transition: 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            box-shadow: 0 10px 30px rgba(0, 255, 102, 0.2);
+        }
+
+        .main-add-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 50px rgba(0, 255, 102, 0.5);
+        }
+
+        .reviews-section {
+            margin-top: 50px;
+            border-top: 1px solid #222;
+            padding-top: 50px;
+        }
+
+        /* ... Alert & Other Styles ... */
+        .custom-alert {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0.8);
+            background: rgba(0, 20, 25, 0.95);
+            border: 2px solid var(--primary-cyan);
+            border-radius: 20px;
+            padding: 50px 60px;
+            z-index: 3000;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 25px;
+            /* Increased spacing between text/icon/button */
+            box-shadow: 0 0 30px rgba(0, 229, 255, 0.3);
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .custom-alert i {
+            font-size: 3.5rem;
+            /* Larger Icon */
+            margin-bottom: 10px;
+        }
+
+        .custom-alert.show {
+            opacity: 1;
+            visibility: visible;
+            transform: translate(-50%, -50%) scale(1);
+        }
+
+        .custom-alert button {
+            background: var(--primary-cyan);
+            padding: 10px 30px;
+            border-radius: 20px;
+            font-weight: bold;
+            cursor: pointer;
+            border: none;
+        }
+    </style>
+</head>
+
+<body class="shop-body page-entry-anim">
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div style="display:flex; align-items:center; gap:20px;">
+            <a href="shop.html" class="back-arrow" title="Geri Dön">
+                <i class="fas fa-arrow-left"></i>
+            </a>
+            <div class="logo">
+                <a href="index.html" style="text-decoration:none; color:inherit;">
+                    <span class="logo-text">NEON<span class="highlight">SHOP</span></span>
+                </a>
+            </div>
+        </div>
+        <div class="nav-icons">
+            <div class="cart-icon" onclick="toggleWishlistSidebar()" style="margin-right:15px;">
+                <i class="fas fa-heart"></i>
+                <!-- Optional Count if needed -->
+            </div>
+            <div class="cart-icon" onclick="toggleCart()">
+                <i class="fas fa-shopping-cart"></i>
+                <span class="cart-count" id="cartCount">0</span>
+            </div>
+            <!-- Profile -->
+            <div class="cart-icon" onclick="toggleProfile()" style="margin-left: 15px;">
+                <i class="fas fa-user-circle"></i>
+            </div>
+        </div>
+    </nav>
+
+    <div class="product-detail-container" id="productDetailContainer">
+        <!-- Content injected via JS -->
+    </div>
+
+    <!-- Details and Reviews -->
+    <div class="reviews-section" style="max-width: 1300px; margin: 0 auto; padding: 0 40px 100px 40px;">
+        <h2 style="color:#fff; margin-bottom:20px;">Müşteri Yorumları</h2>
+        <div id="reviewsList">
+            <div class="review-item">
+                <div class="review-header">
+                    <span style="color:#fff; font-weight:bold;">Ahmet K.</span>
+                    <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i
+                            class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                </div>
+                <p style="color:#ccc;">Ürün harika, tam görseldeki gibi geldi. Kesinlikle tavsiye ederim!</p>
+            </div>
+            <div class="review-item">
+                <div class="review-header">
+                    <span style="color:#fff; font-weight:bold;">Zeynep T.</span>
+                    <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i
+                            class="fas fa-star"></i><i class="fas fa-star"></i><i class="far fa-star"></i></div>
+                </div>
+                <p style="color:#ccc;">Kumaş kalitesi çok iyi ama bir beden büyük almanızı öneririm.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- REMOVED STICKY ACTION BAR -->
+
+    <!-- Cart Sidebar -->
+    <div class="cart-sidebar" id="cartSidebar">
+        <!-- Standard Cart -->
+        <div class="cart-header">
+            <h3>Sepetim</h3>
+            <button class="close-cart" onclick="toggleCart()">×</button>
+        </div>
+        <div class="cart-items" id="cartItems"></div>
+        <div class="cart-footer">
+            <div class="total-row">
+                <span>Toplam:</span>
+                <span id="cartTotal">0.00 TL</span>
+            </div>
+            <button class="checkout-btn" onclick="window.location.href='payment.html'">ÖDEMEYE GEÇ</button>
+        </div>
+    </div>
+    <div class="overlay" id="overlay" onclick="toggleCart()"></div>
+
+    <!-- Wishlist Sidebar -->
+    <div class="wishlist-sidebar" id="wishlistSidebar">
+        <div class="wishlist-header">
+            <h3>Favorilerim</h3>
+            <button class="close-cart" onclick="toggleWishlistSidebar()">×</button>
+        </div>
+        <div class="wishlist-items" id="wishlistItems"></div>
+    </div>
+    <div class="overlay" id="wishlistOverlay" onclick="toggleWishlistSidebar()" style="z-index:4999;"></div>
+
+    <!-- Profile Sidebar -->
+    <div class="profile-sidebar" id="profileSidebar">
+        <div class="profile-header">
+            <button class="close-profile" onclick="toggleProfile()">×</button>
+            <div class="profile-avatar">
+                <img src="https://placehold.co/100x100/111/00e5ff?text=K" alt="User">
+            </div>
+            <div class="profile-name">Kemal T.</div>
+            <div class="profile-status"><i class="fas fa-crown"></i> Premium Üye</div>
+        </div>
+        <div class="profile-menu">
+            <a href="#" class="profile-menu-item" onclick="openProfileSection('orders')"><i class="fas fa-box"></i>
+                Siparişlerim</a>
+            <a href="#" class="profile-menu-item" onclick="toggleWishlistSidebar(); toggleProfile();"><i
+                    class="fas fa-heart"></i> Favorilerim</a>
+            <a href="settings.html" class="profile-menu-item"><i class="fas fa-cog"></i>
+                Ayarlar</a>
+
+            <a href="#" class="profile-menu-item logout" onclick="alert('Çıkış yapıldı (Demo)'); location.reload();">
+                <i class="fas fa-sign-out-alt"></i> Çıkış Yap
+            </a>
+        </div>
+    </div>
+    <div class="overlay" id="profileOverlay" onclick="toggleProfile()" style="z-index:5000;"></div>
+
+    <!-- Custom Alert Box -->
+    <div class="custom-alert" id="customAlert">
+        <i class="fas fa-exclamation-circle"></i>
+        <h3>Eksik Seçim</h3>
+        <p id="alertMessage">Lütfen devam etmeden önce seçenekleri belirleyiniz.</p>
+        <button onclick="closeCustomAlert()">Tamam</button>
+    </div>
+    <div class="overlay" id="alertOverlay" style="z-index: 2999;" onclick="closeCustomAlert()"></div>
+
+    <script src="script.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const params = new URLSearchParams(window.location.search);
+            const id = parseInt(params.get('id'));
+            if (id) renderProductDetail(id);
+
+            // Light Mode Background with Falling Shapes
+
+            // 1. Force Text Colors for Light Background
+            const textStyle = document.createElement('style');
+            textStyle.innerHTML = `
+                body { color: #000 !important; background-color: #e5e5e5 !important; }
+                h1, h2, h3, h4, p, span, div, label { color: #111; }
+                /* Override inline white colors */
+                h2, h2[style] { color: #000 !important; }
+                .reviews-section h2 { color: #000 !important; }
+                .detail-info h1 { color: #000 !important; }
+                .detail-price { text-shadow: none !important; }
+                .options-group label { color: #333 !important; }
+                .review-item p { color: #444 !important; }
+                .review-header span { color: #000 !important; }
+                /* Navbar adjustments */
+                .navbar { background: #e5e5e5 !important; border-bottom: 1px solid #ccc; }
+                .logo-text { color: #000 !important; }
+                .cart-icon i { color: #000 !important; }
+                .back-arrow i { color: #000 !important; }
+                
+                /* FIX: Custom Alert Box Text Colors */
+                .custom-alert h3, .custom-alert p, .custom-alert i { color: #fff !important; }
+                .custom-alert { border-color: var(--primary-cyan) !important; }
+
+                /* FIX: Cart & Wishlist Sidebar Text Colors (Must stay dark/white) */
+                .cart-sidebar, .wishlist-sidebar { color: #fff !important; }
+                .cart-sidebar h3, .wishlist-sidebar h3 { color: #fff !important; }
+                .cart-sidebar h4, .wishlist-sidebar h4 { color: #fff !important; }
+                .cart-sidebar p, .wishlist-sidebar p { color: var(--action-green) !important; } /* Restore green price */
+                .cart-sidebar span, .wishlist-sidebar span { color: #fff !important; }
+                .checkout-btn { color: #000 !important; } /* Keep button text black */
+                .close-cart { color: #fff !important; }
+            `;
+            document.head.appendChild(textStyle);
+
+            // --- INSERT ANNOUNCEMENT BAR PROGRAMMATICALLY ---
+            const topBar = document.createElement('div');
+            topBar.className = 'announcement-bar';
+            topBar.innerHTML = `
+                <div class="marquee-content">
+                    <span>🚀 <span class="marquee-highlight">500 TL Üzeri</span> Kargo Bedava!</span>
+                    <span>🔥 <span class="marquee-highlight">Yeni Sezon</span> Çıktı!</span>
+                    <span>🌟 <span class="marquee-highlight">%10 İndirim</span> Fırsatı!</span>
+                    <span>💳 <span class="marquee-highlight">Taksit</span> İmkanı</span>
+                </div>
+            `;
+            document.body.prepend(topBar);
+
+            const bgContainer = document.createElement('div');
+            bgContainer.className = 'shop-bg-container';
+
+            Object.assign(bgContainer.style, {
+                position: 'fixed', top: '0', left: '0', width: '100%', height: '100%',
+                zIndex: '-1', background: '#e5e5e5', overflow: 'hidden', pointerEvents: 'none'
+            });
+
+            document.body.prepend(bgContainer);
+
+            // Create Keyframes for Falling
+            const animStyle = document.createElement('style');
+            animStyle.innerHTML = `
+                @keyframes fallDown {
+                    0% { transform: translateY(-100px) rotate(0deg); opacity: 0; }
+                    10% { opacity: 0.6; }
+                    100% { transform: translateY(110vh) rotate(360deg); opacity: 0; }
+                }
+            `;
+            document.head.appendChild(animStyle);
+
+            // Icons: Dress, T-shirt, Sweater(Vest?), Perfume
+            const icons = ['fa-person-dress', 'fa-shirt', 'fa-vest', 'fa-spray-can'];
+            const colors = ['#e74c3c', '#2ecc71', '#3498db', '#9b59b6', '#f1c40f']; // Red, Green, Blue, etc.
+            const count = 40;
+
+            for (let i = 0; i < count; i++) {
+                const shape = document.createElement('i');
+                const iconClass = icons[Math.floor(Math.random() * icons.length)];
+                shape.classList.add('fas', iconClass);
+
+                // Random Color
+                const color = colors[Math.floor(Math.random() * colors.length)];
+
+                const startX = Math.random() * 100;
+                const size = Math.random() * 30 + 20;
+                const duration = Math.random() * 10 + 5; // 5-15s fall
+                const delay = Math.random() * 10;
+
+                Object.assign(shape.style, {
+                    left: `${startX}%`, top: `-50px`, fontSize: `${size}px`,
+                    animationDuration: `${duration}s`, animationDelay: `-${delay}s`,
+                    position: 'absolute', opacity: '0.6', color: color,
+                    animation: `fallDown ${duration}s linear infinite`
+                });
+
+                bgContainer.appendChild(shape);
+            }
+
+            // Fix for Fixed Positioning bug: Remove transform context after animation
+            setTimeout(() => {
+                document.body.style.opacity = '1';
+                document.body.style.transform = 'none';
+                document.body.style.animation = 'none';
+            }, 1000);
+        });
+
+        let selectedOption1 = null;
+        let selectedOption2 = null;
+        let currentQty = 1;
+        let currentProduct = null;
+
+        function renderProductDetail(id) {
+            currentProduct = products.find(p => p.id === id);
+            if (!currentProduct) return;
+
+            const images = currentProduct.images && currentProduct.images.length > 0
+                ? currentProduct.images
+                : [currentProduct.img, currentProduct.img, currentProduct.img];
+
+            let optionsHTML = '';
+            let qtyHTML = `
+                <div class="options-group">
+                    <label>Adet:</label>
+                    <div class="qty-selector">
+                            <button class="qty-action-btn" onclick="adjustQty(-1)">-</button>
+                            <input type="number" id="qtyInput" class="qty-input" value="1" min="1" max="100" onchange="updateQtyManually(this)">
+                            <button class="qty-action-btn" onclick="adjustQty(1)">+</button>
+                    </div>
+                </div>
+            `;
+
+            if (currentProduct.category === 'perfumes') {
+                const mls = ['50ml', '100ml', '150ml'];
+                selectedOption2 = '1 Adet';
+
+                optionsHTML = `
+                    <div class="options-group">
+                        <label>Hacim (ML) Seçiniz:</label>
+                        <div class="size-selector">
+                            ${mls.map(m => `<button class="size-btn" onclick="selectOption1(this, '${m}')">${m}</button>`).join('')}
+                        </div>
+                    </div>
+                    ${qtyHTML}
+                `;
+            } else {
+                const sizes = ['S', 'M', 'L', 'XL'];
+                const colors = [
+                    { name: 'Siyah', hex: '#000000' },
+                    { name: 'Beyaz', hex: '#ffffff' },
+                    { name: 'Kırmızı', hex: '#ff0000' },
+                    { name: 'Yeşil', hex: '#00ff00' }
+                ];
+
+                optionsHTML = `
+                    <div class="options-group">
+                        <label>Ölçü Seçiniz:</label>
+                        <div class="size-selector">
+                            ${sizes.map(s => `<button class="size-btn" onclick="selectOption1(this, '${s}')">${s}</button>`).join('')}
+                        </div>
+                    </div>
+                    <div class="options-group">
+                        <label>Renk Seçiniz:</label>
+                        <div class="color-selector">
+                           ${colors.map(c => {
+                    const borderStyle = c.hex === '#000000' ? '' : 'border: 2px solid #000;';
+                    return `<div class="color-btn" style="background:${c.hex}; ${borderStyle}" title="${c.name}" onclick="selectOption2(this, '${c.name}')"></div>`;
+                }).join('')}
+                        </div>
+                    </div>
+                    ${qtyHTML}
+                    
+                    <!-- Gift Option -->
+                     <div id="giftOptionBtn" class="gift-option" style="margin-top: 15px; padding: 10px; background: #fff; border-radius: 8px; display: flex; align-items: center; gap: 10px; cursor: pointer; transition: all 0.3s;" onclick="toggleGiftOption(this)">
+                        <div class="gift-checkbox" style="width: 20px; height: 20px; border: 2px solid #000; border-radius: 4px; display: flex; align-items: center; justify-content: center;">
+                            <div class="gift-check-mark" style="width: 12px; height: 12px; background: #2ecc71; border-radius: 2px; display:none;"></div>
+                        </div>
+                        <span style="color: #000; font-size: 0.9rem; font-weight:bold;">Hediye Paketi İstiyorum (+20 TL)</span>
+                        <i class="fas fa-gift" style="color: #000;"></i>
+                    </div>
+                `;
+            }
+
+            const container = document.getElementById('productDetailContainer');
+
+            container.innerHTML = `
+                <!-- Left: Gallery -->
+                <div class="gallery-container">
+                    <div class="main-img-box">
+                        <img src="${images[0]}" id="mainProductImg" alt="${currentProduct.name}">
+                    </div>
+                    <div class="thumbnails-row">
+                        ${images.map((img, idx) => `
+                            <div class="thumb-box ${idx === 0 ? 'active' : ''}" onclick="changeMainImage('${img}', this)">
+                                <img src="${img}" alt="thumb">
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+
+                <!-- Right: Details -->
+                <div class="detail-info">
+                    <h1>${currentProduct.name}</h1>
+                    <div class="detail-price" style="color: #2ecc71 !important;">${currentProduct.price.toLocaleString('tr-TR')} TL</div>
+                    
+                    ${optionsHTML}
+                    
+                    <!-- Main Add Button -->
+                    <button class="main-add-btn" onclick="addCurrentProductToCart(this)">
+                        <i class="fas fa-shopping-bag"></i> SEPETE EKLE
+                    </button>
+                    
+                    <div style="margin-top:20px; color:#666; font-size:0.9rem;">
+                        <p><i class="fas fa-check" style="color:var(--action-green); margin-right:5px;"></i> Stokta Mevcut</p>
+                        <p><i class="fas fa-box" style="color:var(--primary-cyan); margin-right:5px;"></i> Aynı Gün Kargo</p>
+                    </div>
+                </div>
+            `;
+            // Removed Sticky Price Update line since element is gone
+        }
+
+        let isGiftSelected = false;
+        function toggleGiftOption(el) {
+            isGiftSelected = !isGiftSelected;
+            const checkMark = el.querySelector('.gift-check-mark');
+            const checkbox = el.querySelector('.gift-checkbox');
+
+            if (isGiftSelected) {
+                checkMark.style.display = 'block';
+                el.style.border = '1px solid #2ecc71';
+                checkbox.style.borderColor = '#2ecc71';
+            } else {
+                checkMark.style.display = 'none';
+                el.style.border = 'none';
+                checkbox.style.borderColor = '#000';
+            }
+        }
+
+        function adjustQty(delta) {
+            const input = document.getElementById('qtyInput');
+            let val = parseInt(input.value) || 1;
+            val += delta;
+            if (val < 1) val = 1; if (val > 100) val = 100;
+            input.value = val;
+            currentQty = val;
+        }
+        function updateQtyManually(input) {
+            let val = parseInt(input.value);
+            if (val < 1 || isNaN(val)) val = 1; if (val > 100) val = 100;
+            input.value = val;
+            currentQty = val;
+        }
+        function changeMainImage(src, thumb) {
+            const mainImg = document.getElementById('mainProductImg');
+            mainImg.style.opacity = 0;
+            setTimeout(() => { mainImg.src = src; mainImg.style.opacity = 1; }, 200);
+            document.querySelectorAll('.thumb-box').forEach(t => t.classList.remove('active'));
+            thumb.classList.add('active');
+        }
+        function selectOption1(btn, val) {
+            const group = btn.closest('.options-group');
+            group.querySelectorAll('.size-btn').forEach(b => b.classList.remove('selected'));
+            btn.classList.add('selected');
+            selectedOption1 = val;
+        }
+        function selectOption2(btn, val) {
+            const group = btn.closest('.options-group');
+            group.querySelectorAll('.color-btn').forEach(b => b.classList.remove('selected'));
+            btn.classList.add('selected');
+            selectedOption2 = val;
+        }
+        function addCurrentProductToCart(btn) {
+            const isPerfume = currentProduct.category === 'perfumes';
+            if (!selectedOption1) { showCustomAlert("Lütfen bir Ölçü/Hacim seçiniz."); return; }
+            if (!isPerfume && !selectedOption2) { showCustomAlert("Lütfen bir Renk seçiniz."); return; }
+
+            const options = {
+                size: selectedOption1,
+                color: selectedOption2,
+                isGift: isGiftSelected
+            };
+
+            addToCart(currentProduct.id, options, currentQty, btn);
+            // toggleCart(); // Removed to prevent auto-opening
+        }
+        function showCustomAlert(msg) {
+            const alertBox = document.getElementById('customAlert');
+            const overlay = document.getElementById('alertOverlay');
+            if (msg) document.getElementById('alertMessage').innerText = msg;
+            overlay.style.display = 'block';
+            setTimeout(() => alertBox.classList.add('show'), 10);
+        }
+        function closeCustomAlert() {
+            const alertBox = document.getElementById('customAlert');
+            const overlay = document.getElementById('alertOverlay');
+            alertBox.classList.remove('show');
+            setTimeout(() => overlay.style.display = 'none', 300);
+        }
+    </script>
+</body>
+
+</html>
